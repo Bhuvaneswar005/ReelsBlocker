@@ -1,0 +1,42 @@
+{
+    "manifest_version":  3,
+    "name":  "Instagram Reels Blocker",
+    "version":  "0.1.0",
+    "description":  "Hides Instagram Reels navigation, Reel posts, Reel-heavy Explore sections, and blocks Reel routes.",
+    "browser_specific_settings":  {
+                                      "gecko":  {
+                                                    "id":  "{979c0517-d2d0-45d5-8ffb-5ba671b37a55}",
+                                                    "strict_min_version":  "109.0",
+                                                    "data_collection_permissions":  {
+                                                                                        "required":  [
+                                                                                                         "none"
+                                                                                                     ]
+                                                                                    }
+                                                }
+                                  },
+    "permissions":  [
+
+                    ],
+    "host_permissions":  [
+                             "https://www.instagram.com/*"
+                         ],
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://www.instagram.com/*"
+                                            ],
+                                "js":  [
+                                           "content.js"
+                                       ],
+                                "css":  [
+                                            "content.css"
+                                        ],
+                                "run_at":  "document_start"
+                            }
+                        ],
+    "background":  {
+                       "scripts":  [
+                                       "background.js"
+                                   ]
+                   }
+}
